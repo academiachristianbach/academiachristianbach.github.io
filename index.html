@@ -1238,6 +1238,90 @@
   }
 
 
+  /* ===== SECCIÓN: NUESTRO EQUIPO DOCENTE ===== */
+  .team{background:linear-gradient(135deg,#111111 0%,#1C1C1C 100%)}
+  .team .section-title{color:#fff}
+  .team .section-desc{color:rgba(255,255,255,.6)}
+  .team-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:10px}
+  .team-card{background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .team-card-photo{height:230px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(201,162,39,.06) 0%,rgba(201,162,39,.16) 100%);overflow:hidden}
+  .team-card-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .team-silhouette{width:130px;height:210px;display:block;flex-shrink:0;transform-origin:bottom center;transition:transform .3s ease}
+  .team-card-body{padding:22px 20px 24px;display:flex;flex-direction:column}
+  .team-card-body h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:4px;line-height:1.25}
+  .team-role{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#C9A227;margin-bottom:12px}
+  .team-card-body p{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.7}
+
+  /* Efecto hover elegante (solo escritorio / puntero fino) */
+  @media(hover:hover) and (pointer:fine){
+    .team-card:hover{transform:translateY(-6px);border-color:rgba(201,162,39,.55);box-shadow:0 16px 42px rgba(201,162,39,.18)}
+    .team-card:hover .team-silhouette{transform:scale(1.06)}
+  }
+
+  /* Animación de entrada coherente con el resto de la página */
+  .team-card{animation:slideUp .5s ease both}
+  .team-card:nth-child(1){animation-delay:.05s}
+  .team-card:nth-child(2){animation-delay:.12s}
+  .team-card:nth-child(3){animation-delay:.19s}
+
+  /* Táctiles: diseño estable, sin hover ni movimientos (evita estados atascados en Safari iPhone) */
+  @media(hover:none) and (pointer:coarse){
+    .team-card,.team-card:hover,.team-card:active{
+      -webkit-transform:none!important;
+      transform:none!important;
+      -webkit-transition:none!important;
+      transition:none!important;
+      box-shadow:none!important;
+      border-color:rgba(255,255,255,.1)!important;
+    }
+    .team-silhouette,.team-card:hover .team-silhouette{-webkit-transform:none!important;transform:none!important}
+  }
+
+  /* Escritorio: tres tarjetas en horizontal */
+  @media(min-width:900px){
+    .team-grid{grid-template-columns:repeat(3,1fr);gap:24px}
+  }
+
+  /* Móvil: apiladas verticalmente, cómodas y sin desbordes */
+  @media(max-width:767px){
+    .team-card-body{padding:20px 16px 22px}
+    .team-card-body p{font-size:13px}
+  }
+  @media(max-width:400px){
+    .team-silhouette{width:110px;height:185px}
+  }
+
+
+
+  /* ============================================================
+     HOVER DORADO EN TARJETAS DE INSTRUMENTOS (solo escritorio)
+     Inspirado en el efecto de las tarjetas del equipo docente:
+     elevación ligera, borde dorado progresivo, resplandor dorado
+     sutil y zoom suave de la imagen. Los táctiles no se ven afectados.
+     ============================================================ */
+  #instrumentos .course-card{
+    position:relative;
+    border:2px solid transparent;
+    transition:transform .3s cubic-bezier(.4,0,.2,1),border-color .3s ease,box-shadow .3s ease;
+  }
+  #instrumentos .course-card .course-img img{
+    transition:transform .3s ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    #instrumentos .course-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(201,162,39,.55);
+      box-shadow:0 16px 42px rgba(201,162,39,.18);
+    }
+    #instrumentos .course-card:hover .course-img img{
+      transform:scale(1.05);
+    }
+  }
+
+  /* ============================================================
+     FIN HOVER DORADO TARJETAS DE INSTRUMENTOS
+     ============================================================ */
+
   /* Ajuste exclusivo del encabezado «¿Por qué nosotros?» */
   .section.why .section-header > .section-tag{color:#FFFFFF;font-size:14px}
 </style>
@@ -1647,11 +1731,77 @@
   </div>
 </div>
 
-<div class="cta">
+<div class="section team" id="home-team">
   <div class="container">
-    <h2>¿Listo para sonar?</h2>
-    <p>Paquetes de 4 clases personalizadas. Sin compromiso, sin letra pequeña.</p>
-    <a class="btn-gold" style="font-size:16px;padding:16px 32px;" href="https://wa.me/573214502161?text=Hola,%20quiero%20información%20sobre%20el%20paquete%20de%204%20clases" target="_blank" rel="noopener">Quiero mi paquete de 4 clases</a>
+    <div class="section-header">
+      <h2 class="section-title">Nuestro equipo docente</h2>
+      <p class="section-desc">Músicos profesionales con formación, trayectoria y una verdadera pasión por enseñar.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card-photo">
+          <!-- Silueta provisional. Para usar la foto profesional, reemplazar TODO este bloque .team-card-photo por:
+               <div class="team-card-photo"><img src="Images/equipo/cristian-lozano.jpg" alt="Cristian Lozano Grateron" loading="lazy"></div> -->
+          <svg class="team-silhouette" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(201,162,39,.55)"/>
+                <stop offset="100%" stop-color="rgba(201,162,39,.25)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="62" r="34" fill="url(#silGrad)"/>
+            <path d="M32 200 C32 138 66 112 100 112 C134 112 168 138 168 200 Z" fill="url(#silGrad)"/>
+          </svg>
+        </div>
+        <div class="team-card-body">
+          <h3>Cristian Lozano Grateron</h3>
+          <div class="team-role">Fundador y director</div>
+          <p>Músico profesional y multiinstrumentista, fundador y director de Academia Christian Bach, con más de 10 años de experiencia en docencia musical y trayectoria en diferentes academias de Medellín. Docente de piano, guitarra, batería, bajo eléctrico, ukelele y técnica vocal, además de director de ensambles musicales. Su enfoque pedagógico integra el desarrollo técnico, la creatividad y la sensibilidad artística en procesos de formación personalizados.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-photo">
+          <!-- Silueta provisional. Para usar la foto profesional, reemplazar TODO este bloque .team-card-photo por:
+               <div class="team-card-photo"><img src="Images/equipo/santiago-cuenca.jpg" alt="Santiago Cuenca Cobaleda" loading="lazy"></div> -->
+          <svg class="team-silhouette" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(201,162,39,.55)"/>
+                <stop offset="100%" stop-color="rgba(201,162,39,.25)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="62" r="34" fill="url(#silGrad)"/>
+            <path d="M32 200 C32 138 66 112 100 112 C134 112 168 138 168 200 Z" fill="url(#silGrad)"/>
+          </svg>
+        </div>
+        <div class="team-card-body">
+          <h3>Santiago Cuenca Cobaleda</h3>
+          <div class="team-role">Docente de producción musical y batería</div>
+          <p>Profesional en Artes de la Grabación y Producción Musical, con experiencia como profesor de batería y percusión para niños, jóvenes y adultos. Cuenta además con trayectoria como productor musical, ingeniero de sonido en vivo y músico, integrando la formación técnica con una enseñanza práctica, dinámica y adaptada a cada estudiante.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-photo">
+          <!-- Silueta provisional. Para usar la foto profesional, reemplazar TODO este bloque .team-card-photo por:
+               <div class="team-card-photo"><img src="Images/equipo/felipe-correa.jpg" alt="Felipe Correa Velásquez" loading="lazy"></div> -->
+          <svg class="team-silhouette" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(201,162,39,.55)"/>
+                <stop offset="100%" stop-color="rgba(201,162,39,.25)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="62" r="34" fill="url(#silGrad)"/>
+            <path d="M32 200 C32 138 66 112 100 112 C134 112 168 138 168 200 Z" fill="url(#silGrad)"/>
+          </svg>
+        </div>
+        <div class="team-card-body">
+          <h3>Felipe Correa Velásquez</h3>
+          <div class="team-role">Docente de guitarra</div>
+          <p>Maestro en Guitarra de la Universidad de Antioquia, con énfasis en orquestación y certificado en pedagogía. Intérprete con trayectoria en festivales nacionales y orquestas de guitarras. Enseña guitarra clásica y eléctrica, explorando la música desde la sensibilidad artística, el dominio de la armonía y la producción musical.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
