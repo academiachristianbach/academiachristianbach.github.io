@@ -196,7 +196,9 @@
   .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:16px;margin-top:22px}
   .footer-bottom p{font-size:11px;color:rgba(255,255,255,.35)}
 
-  .inst-hero{padding:85px 20px 45px;text-align:center;position:relative;overflow:hidden}
+  .inst-hero{padding:85px 20px 45px;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+  .inst-hero video.inst-hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+  .inst-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:1;pointer-events:none}
   .inst-hero.guitarra{background:linear-gradient(135deg,#3d2817 0%,#5a3a1f 100%)}
   .inst-hero.piano{background:linear-gradient(135deg,#1a1a2e 0%,#2d2d44 100%)}
   .inst-hero.bateria{background:linear-gradient(135deg,#2e1a1a 0%,#442d2d 100%)}
@@ -1859,6 +1861,7 @@
 <!-- ===================== GUITARRA ACÚSTICA ===================== -->
 <div class="page" id="page-guitarra">
 <div class="inst-hero guitarra">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/8927858/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><path d="M40 8C40 8 20 20 20 40C20 52 28 60 40 60C52 60 60 52 60 40C60 30 50 20 40 8Z" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><circle cx="40" cy="48" r="6" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/><path d="M40 8L40 20" stroke="white" stroke-width="1.5" opacity="0.5"/></svg>
     <h1>Guitarra Acústica</h1>
@@ -1910,6 +1913,7 @@
 <!-- ===================== GUITARRA ELÉCTRICA ===================== -->
 <div class="page" id="page-electrica">
 <div class="inst-hero electrica">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/6739470/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><rect x="18" y="10" width="44" height="56" rx="6" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><circle cx="40" cy="52" r="5" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/><rect x="32" y="10" width="16" height="12" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg>
     <h1>Guitarra Eléctrica</h1>
@@ -1961,6 +1965,7 @@
 <!-- ===================== PIANO ===================== -->
 <div class="page" id="page-piano">
 <div class="inst-hero piano">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/8265445/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><rect x="10" y="25" width="60" height="35" rx="3" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><rect x="16" y="25" width="8" height="22" fill="white" opacity="0.4"/><rect x="28" y="25" width="8" height="22" fill="white" opacity="0.4"/><rect x="44" y="25" width="8" height="22" fill="white" opacity="0.4"/><rect x="56" y="25" width="8" height="22" fill="white" opacity="0.4"/></svg>
     <h1>Piano / Teclado</h1>
@@ -2012,6 +2017,7 @@
 <!-- ===================== BATERÍA ===================== -->
 <div class="page" id="page-bateria">
 <div class="inst-hero bateria">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/39163896/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="45" r="22" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><circle cx="40" cy="45" r="16" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/><ellipse cx="40" cy="20" rx="16" ry="4" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/><line x1="20" y1="20" x2="20" y2="45" stroke="white" stroke-width="1.5" opacity="0.4"/><line x1="60" y1="20" x2="60" y2="45" stroke="white" stroke-width="1.5" opacity="0.4"/></svg>
     <h1>Batería</h1>
@@ -2063,6 +2069,7 @@
 <!-- ===================== BAJO ===================== -->
 <div class="page" id="page-bajo">
 <div class="inst-hero bajo">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://videos.pexels.com/video-files/28471665/12392845_2560_1440_25fps.mp4" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><rect x="25" y="8" width="30" height="64" rx="8" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><circle cx="40" cy="58" r="6" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/><line x1="40" y1="8" x2="40" y2="20" stroke="white" stroke-width="2" opacity="0.5"/></svg>
     <h1>Bajo Eléctrico</h1>
@@ -2114,6 +2121,7 @@
 <!-- ===================== UKELELE ===================== -->
 <div class="page" id="page-ukelele">
 <div class="inst-hero ukelele">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/7617059/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="50" rx="18" ry="22" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><circle cx="40" cy="58" r="4" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/><rect x="36" y="12" width="8" height="20" rx="2" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg>
     <h1>Ukulele</h1>
@@ -2165,6 +2173,7 @@
 <!-- ===================== VOZ ===================== -->
 <div class="page" id="page-voz">
 <div class="inst-hero voz">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/13283744/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><path d="M40 12C32 12 26 18 26 26C26 32 30 37 35 39L35 52C35 58 30 62 24 62" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><path d="M40 12C48 12 54 18 54 26C54 32 50 37 45 39L45 52C45 58 50 62 56 62" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><line x1="40" y1="62" x2="40" y2="72" stroke="white" stroke-width="2" opacity="0.5"/><ellipse cx="40" cy="76" rx="10" ry="3" stroke="white" stroke-width="1.5" fill="none" opacity="0.4"/></svg>
     <h1>Técnica Vocal</h1>
@@ -2216,6 +2225,7 @@
 <!-- ===================== PRODUCCIÓN ===================== -->
 <div class="page" id="page-produccion">
 <div class="inst-hero produccion">
+  <video class="inst-hero-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true"><source src="https://www.pexels.com/download/video/7098125/" type="video/mp4"></video>
   <div class="inst-hero-content">
     <svg viewBox="0 0 80 80" fill="none"><rect x="12" y="30" width="56" height="28" rx="3" stroke="white" stroke-width="2" fill="none" opacity="0.8"/><rect x="18" y="36" width="6" height="16" rx="1" fill="white" opacity="0.4"/><rect x="28" y="32" width="6" height="20" rx="1" fill="white" opacity="0.4"/><rect x="38" y="38" width="6" height="14" rx="1" fill="white" opacity="0.4"/><rect x="48" y="34" width="6" height="18" rx="1" fill="white" opacity="0.4"/><rect x="58" y="40" width="6" height="12" rx="1" fill="white" opacity="0.4"/></svg>
     <h1>Producción Musical</h1>
